@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生管理系统</title>
+    <!-- 引入CSS样式文件 -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        html,body{
+            height:100%;
+            margin:0;
+            background: url("mainbg.png") center / cover no-repeat fixed !important;
+        }
+        .container{
+            background:rgba(255,255,255,0.88);
+        }
+    </style>
+</head>
+<body>
+<!-- 页面容器 -->
+<div class="container">
+    <!-- 页面标题 -->
+    <header class="header">
+        <h1>学生管理系统</h1>
+        <p class="subtitle">Student Management System</p>
+    </header>
+
+    <!-- 操作区域 -->
+    <div class="operation-area">
+        <!-- 搜索表单 -->
+        <div class="search-form">
+            <input type="text" id="searchName" placeholder="姓名（模糊查询）" class="search-input">
+            <select id="searchGrade" class="search-select">
+                <option value="">全部年级</option>
+                <option value="大一">大一</option>
+                <option value="大二">大二</option>
+                <option value="大三">大三</option>
+                <option value="大四">大四</option>
+            </select>
+            <input type="text" id="searchMajor" placeholder="专业（模糊查询）" class="search-input">
+            <button onclick="onSearch()" class="btn btn-primary">搜索</button>
+            <button onclick="resetSearch()" class="btn btn-secondary">重置</button>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-buttons">
+            <button onclick="showAddModal()" class="btn btn-success">新增学生</button>
+            <button onclick="batchDelete()" class="btn btn-danger">批量删除</button>
+        </div>
+    </div>
+
+    <!-- 学生列表表格 -->
+    <div class="table-container">
+        <table class="student-table">
+            <thead>
+            <tr>
+                <th width="50">
+                    <!-- 全选复选框 -->
+                    <input type="checkbox" id="selectAll" onclick="toggleSelectAll()">
+                </th>
+                <th width="60">序号</th>
+                <th>姓名</th>
+                <th>年龄</th>
+                <th>性别</th>
+                <th>年级</th>
+                <th>专业</th>
+                <th>联系电话</th>
+                <th>电子邮箱</th>
+                <th width="150">操作</th>
+            </tr>
+            </thead>
+            <tbody id="studentTableBody">
+            <!-- 学生数据将通过JavaScript动态加载 -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 统计信息 -->
+    <div class="statistics">
+        <span>学生总数：<strong id="totalCount">0</strong> 人</span>
+    </div>
+</div>
+
+<!-- 新增/编辑学生模态框 -->
+<div id="studentModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">新增学生</h2>
+            <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="studentForm">
+                <!-- 隐藏域：学生ID（编辑时使用） -->
+                <input type="hidden" id="studentId">
+
+                <!-- 表单行：姓名 -->
+                <div class="form-row">
+                    <label class="form-label">姓名：<span class="required">*</span></label>
+                    <input type="text" id="name" class="form-input" required>
+                </div>
+
+                <!-- 表单行：年龄 -->
+                <div class="form-row">
+                    <label class="form-label">年龄：<span class="required">*</span></label>
+                    <input type="number" id="age" class="form-input" min="1" max="100" required>
+                </div>
+
+                <!-- 表单行：性别 -->
+                <div class="form-row">
+                    <label class="form-label">性别：<span class="required">*</span></label>
+                    <select id="gender" class="form-input" required>
+                        <option value="">请选择</option>
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                    </select>
+                </div>
+
+                <!-- 表单行：年级 -->
+                <div class="form-row">
+                    <label class="form-label">年级：<span class="required">*</span></label>
+                    <select id="grade" class="form-input" required>
+                        <option value="">请选择</option>
+                        <option value="大一">大一</option>
+                        <option value="大二">大二</option>
+                        <option value="大三">大三</option>
+                        <option value="大四">大四</option>
+                    </select>
+                </div>
+
+                <!-- 表单行：专业 -->
+                <div class="form-row">
+                    <label class="form-label">专业：</label>
+                    <input type="text" id="major" class="form-input" placeholder="请输入专业">
+                </div>
+
+                <!-- 表单行：联系电话 -->
+                <div class="form-row">
+                    <label class="form-label">联系电话：</label>
+                    <input type="tel" id="phone" class="form-input" placeholder="请输入联系电话">
+                </div>
+
+                <!-- 表单行：电子邮箱 -->
+                <div class="form-row">
+                    <label class="form-label">电子邮箱：</label>
+                    <input type="email" id="email" class="form-input" placeholder="请输入电子邮箱">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="submitForm()" class="btn btn-primary">保存</button>
+            <button onclick="closeModal()" class="btn btn-secondary">取消</button>
+        </div>
+    </div>
+</div>
+
+<!-- 引入JavaScript文件 -->
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

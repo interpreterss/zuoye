@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    MyBatis Mapper XML配置文件
+    对应StudentMapper接口，实现SQL语句的映射
+    
+    namespace: 对应的Mapper接口全限定名
+-->
+<mapper namespace="com.example.studentmanagement.mapper.StudentMapper">
+
+    <!-- 
+        结果映射配置
+        将数据库字段映射到Java对象属性
+        由于配置了map-underscore-to-camel-case=true，大部分字段会自动映射
+        这里显式配置以便学习和理解
+    -->
+    <resultMap id="StudentResultMap" type="com.example.studentmanagement.entity.Student">
+        <!-- id标签：映射主键字段 -->
+        <id property="id" column="id"/>
+        <!-- result标签：映射普通字段 -->
+        <result property="name" column="name"/>
+        <result property="age" column="age"/>
+        <result property="gender" column="gender"/>
+        <result property="grade" column="grade"/>
+        <result property="major" column="major"/>
+        <result property="phone" column="phone"/>
+        <result property="email" column="email"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 
+        SQL片段：可重用的SQL代码片段
+        用于简化重复的SQL代码
+    -->
+    <sql id="selectColumns">
+        id, name, age, gender, grade, major, phone, email, create_time, update_time
+    </sql>
+
+    <!-- ==================== 查询操作 ==================== -->
+
+    <!-- 
+        查询所有学生
+        id: 对应Mapper接口中的方法名
+        resultMap: 使用上面定义的结果映射
+    -->
+    <select id="findAll" resultMap="StudentResultMap">
+        SELECT <include refid="selectColumns"/>
+        FROM student
+        ORDER BY id DESC
+    </select>
+
+    <!-- 
+        根据ID查询学生
+        #{id}: 参数占位符，防止SQL注入
+    -->
+    <select id="findById" resultMap="StudentResultMap">
+        SELECT <include refid="selectColumns"/>
+        FROM student
+        WHERE id = #{id}
+    </select>
+
+    <!-- 
+        根据条件查询学生列表
+        <where>标签：自动处理WHERE关键字和AND连接符
+        <if>标签：条件判断，满足条件才拼接SQL
+        <bind>标签：创建变量，用于模糊查询
+    -->
+    <select id="findByCondition" resultMap="StudentResultMap">
+        SELECT <include refid="selectColumns"/>
+        FROM student
+        <where>
+            <if test="name != null and name != ''">
+                <bind name="namePattern" value="'%' + name + '%'"/>
+                AND name LIKE #{namePattern}
+            </if>
+            <if test="grade != null and grade != ''">
+                AND grade = #{grade}
+            </if>
+            <if test="major != null and major != ''">
+                <bind name="majorPattern" value="'%' + major + '%'"/>
+                AND major LIKE #{majorPattern}
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <!-- 统计学生总数 -->
+    <select id="count" resultType="int">
+        SELECT COUNT(*)
+        FROM student
+    </select>
+
+    <!-- 检查学生姓名是否存在 -->
+    <select id="checkNameExists" resultType="int">
+        SELECT COUNT(*)
+        FROM student
+        WHERE name = #{name}
+    </select>
+
+    <!-- ==================== 插入操作 ==================== -->
+
+    <!-- 
+        新增学生
+        useGeneratedKeys: 使用数据库自动生成的主键
+        keyProperty: 将生成的主键值设置到对象的哪个属性
+    -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO student (
+            name, age, gender, grade, major, phone, email
+        ) VALUES (
+            #{name}, #{age}, #{gender}, #{grade}, #{major}, #{phone}, #{email}
+        )
+    </insert>
+
+    <!-- ==================== 更新操作 ==================== -->
+
+    <!-- 
+        更新学生信息
+        <set>标签：自动处理SET关键字和逗号连接符
+        只更新非空字段，避免覆盖已有数据
+    -->
+    <update id="update">
+        UPDATE student
+        <set>
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="age != null">
+                age = #{age},
+            </if>
+            <if test="gender != null and gender != ''">
+                gender = #{gender},
+            </if>
+            <if test="grade != null and grade != ''">
+                grade = #{grade},
+            </if>
+            <if test="major != null and major != ''">
+                major = #{major},
+            </if>
+            <if test="phone != null and phone != ''">
+                phone = #{phone},
+            </if>
+            <if test="email != null and email != ''">
+                email = #{email},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- ==================== 删除操作 ==================== -->
+
+    <!-- 根据ID删除学生 -->
+    <delete id="deleteById">
+        DELETE FROM student
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 
+        批量删除学生
+        <foreach>标签：遍历集合，生成批量操作的SQL
+        collection: 集合参数名
+        item: 集合元素的变量名
+        open: 拼接字符串的开始部分
+        separator: 元素之间的分隔符
+        close: 拼接字符串的结束部分
+    -->
+    <delete id="deleteBatch">
+        DELETE FROM student
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="getPasswordByStudentId" resultType="java.lang.String">
+        select password from student where student_id = #{studentId}
+    </select>
+
+</mapper>

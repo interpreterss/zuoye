@@ -1,0 +1,379 @@
+/**
+ * 学生管理系统样式文件
+ * 
+ * 采用简洁现代的设计风格
+ * 使用CSS变量便于主题定制
+ */
+
+/* ==================== CSS变量定义 ==================== */
+:root {
+    /* 主色调 */
+    --primary-color: #4A90E2;
+    --primary-hover: #357ABD;
+    
+    /* 成功色（绿色） */
+    --success-color: #52C41A;
+    --success-hover: #3D9C10;
+    
+    /* 危险色（红色） */
+    --danger-color: #F5222D;
+    --danger-hover: #CF1322;
+    
+    /* 次要色（灰色） */
+    --secondary-color: #8C8C8C;
+    --secondary-hover: #595959;
+    
+    /* 背景色 */
+    --bg-color: #F5F7FA;
+    --card-bg: #FFFFFF;
+    
+    /* 文字色 */
+    --text-color: #333333;
+    --text-secondary: #666666;
+    --text-light: #999999;
+    
+    /* 边框色 */
+    --border-color: #E8E8E8;
+    
+    /* 阴影 */
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ==================== 全局样式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  /* 盒模型：边框和内边距包含在宽高内 */
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ==================== 容器样式 ==================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ==================== 头部样式 ==================== */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("../header-bg.png") center / cover no-repeat;
+    border-radius: 8px;
+    color: white;
+    box-shadow: var(--shadow);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* ==================== 操作区域样式 ==================== */
+.operation-area {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* 搜索表单 */
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;  /* 允许换行 */
+    align-items: center;
+}
+
+.search-input,
+.search-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-input:focus,
+.search-select:focus {
+    border-color: var(--primary-color);
+}
+
+.search-input {
+    width: 180px;
+}
+
+.search-select {
+    width: 120px;
+}
+
+/* 操作按钮区域 */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* ==================== 按钮样式 ==================== */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: var(--success-hover);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-hover);
+}
+
+.btn-small {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* ==================== 表格样式 ==================== */
+.table-container {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;  /* 合并边框 */
+}
+
+.student-table th,
+.student-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.student-table th {
+    background-color: #FAFAFA;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.student-table tbody tr:hover {
+    background-color: #F8F9FA;
+}
+
+.student-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 复选框样式 */
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* ==================== 统计信息样式 ==================== */
+.statistics {
+    text-align: right;
+    margin-top: 15px;
+    color: var(--text-secondary);
+}
+
+.statistics strong {
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+/* ==================== 模态框样式 ==================== */
+.modal {
+    display: none;  /* 默认隐藏 */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);  /* 半透明背景 */
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 8px;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: var(--shadow-hover);
+    animation: slideIn 0.3s;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+.close {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: var(--text-color);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    background-color: #FAFAFA;
+}
+
+/* ==================== 表单样式 ==================== */
+.form-row {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    display: inline-block;
+    width: 80px;
+    text-align: right;
+    margin-right: 10px;
+    color: var(--text-secondary);
+}
+
+.required {
+    color: var(--danger-color);
+}
+
+.form-input {
+    width: calc(100% - 100px);
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    border-color: var(--primary-color);
+}
+
+/* ==================== 动画效果 ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ==================== 响应式设计 ==================== */
+@media screen and (max-width: 768px) {
+    .search-form {
+        flex-direction: column;
+    }
+    
+    .search-input,
+    .search-select {
+        width: 100%;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .student-table {
+        font-size: 12px;
+    }
+    
+    .student-table th,
+    .student-table td {
+        padding: 8px 4px;
+    }
+}
