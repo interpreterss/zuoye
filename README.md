@@ -1,4 +1,4 @@
-# 学生管理系统
+# 学生信息管理系统
 
 一个基于 Spring Boot + MyBatis + MySQL + HTML/CSS/JS 的简单学生管理系统（后续功能逐步添加）。
 
@@ -66,64 +66,6 @@ springbootuser/
 - ✅ 统一异常处理
 - ✅ 跨域配置
 
-## 快速开始
-
-### 1. 环境准备
-
-确保已安装以下环境：
-- JDK 1.8 或更高版本
-- Maven 3.6+
-- MySQL 8.0+
-
-### 2. 数据库配置
-
-1. 创建数据库并导入初始数据：
-```sql
--- 执行 database.sql 文件
-source database.sql;
-```
-
-2. 修改数据库连接配置（`src/main/resources/application.yml`）：
-```yaml
-spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/student_management?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-    username: root  # 修改为你的数据库用户名
-    password: root  # 修改为你的数据库密码
-```
-
-### 3. 运行项目
-
-#### 方式一：使用Maven命令
-```bash
-# 进入项目目录
-cd springbootuser
-
-# 编译项目
-mvn clean compile
-
-# 运行项目
-mvn spring-boot:run
-```
-
-#### 方式二：使用IDE
-1. 使用IDEA或Eclipse导入Maven项目
-2. 运行 `StudentManagementApplication.java` 主类
-
-### 4. 访问系统
-
-项目启动成功后，在浏览器中访问：
-```
-http://localhost:8080
-```
-
-## API接口文档
-
-### 基础路径
-```
-/api/student
-```
-
 ### 接口列表
 
 | 接口 | 方法 | 路径 | 说明 |
@@ -185,59 +127,5 @@ Content-Type: application/json
   "data": null
 }
 ```
-
-## 学习要点
-
-### 1. Spring Boot注解
-- `@SpringBootApplication`: 主启动类注解
-- `@RestController`: 控制器注解
-- `@Service`: 服务层注解
-- `@Autowired`: 依赖注入
-- `@Transactional`: 事务管理
-
-### 2. MyBatis使用
-- Mapper接口定义
-- XML映射文件配置
-- 动态SQL（`<if>`, `<where>`, `<foreach>`等）
-- 结果映射
-
-### 3. RESTful API设计
-- GET: 查询操作
-- POST: 新增操作
-- PUT: 更新操作
-- DELETE: 删除操作
-
-### 4. 前端技术
-- Fetch API使用
-- DOM操作
-- 事件处理
-- 模态框实现
-
-## 常见问题
-
-### 1. 数据库连接失败
-- 检查MySQL服务是否启动
-- 检查数据库用户名和密码是否正确
-- 检查数据库是否存在
-
-### 2. 跨域问题
-项目已配置跨域，如仍有问题，请检查浏览器控制台错误信息。
-
-### 3. 端口冲突
-默认端口为8080，如被占用，可在`application.yml`中修改：
-```yaml
-server:
-  port: 8081
-```
-
-## 扩展建议
-
-1. 添加分页功能
-2. 添加用户登录和权限管理
-3. 使用Vue.js或React重构前端
-4. 添加日志记录
-5. 添加单元测试
-6. 使用Redis缓存
-7. 添加文件上传功能
 
 
