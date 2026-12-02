@@ -12,34 +12,43 @@ springbootuser/
 └── src/
     ├── main/
     │   ├── java/com/example/studentmanagement/
-    │   │   ├── StudentManagementApplication.java    # 主启动类
-    │   │   ├── config/                              # 配置类
-    │   │   │   ├── CorsConfig.java                  # 跨域配置
-    │   │   │   └── GlobalExceptionHandler.java      # 全局异常处理
-    │   │   ├── controller/                          # 控制器层
-    │   │   │   └── StudentController.java           # 学生控制器
-    │   │   ├── entity/                              # 实体类
-    │   │   │   ├── Student.java                     # 学生实体
-    │   │   │   └── Result.java                      # 统一响应结果
-    │   │   ├── mapper/                              # Mapper接口
-    │   │   │   └── StudentMapper.java               # 学生Mapper
-    │   │   └── service/                             # 服务层
-    │   │       ├── StudentService.java              # 学生服务接口
+    │   │   ├── StudentManagementApplication.java    # SpringBoot启动主类
+    │   │   ├── config/                              # 配置类目录
+    │   │   │   ├── CorsConfig.java                  # 跨域访问配置
+    │   │   │   ├── GlobalExceptionHandler.java      # 全局异常捕获处理器
+    │   │   │   ├── LoginInterceptor.java            # 登录拦截器
+    │   │   │   └── WebConfig.java                   # Web相关配置
+    │   │   ├── controller/                          # 控制器层目录
+    │   │   │   ├── CaptchaController.java            # 验证码接口控制器
+    │   │   │   ├── LoginController.java             # 登录功能控制器
+    │   │   │   └── StudentController.java           # 学生信息控制器
+    │   │   ├── entity/                              # 实体类目录
+    │   │   │   ├── Result.java                      # 统一返回结果实体
+    │   │   │   ├── Student.java                     # 学生实体类
+    │   │   │   └── User.java                        # 用户账号实体类
+    │   │   ├── mapper/                              # Mapper接口目录
+    │   │   │   ├── StudentMapper.java               # 学生数据操作接口
+    │   │   │   └── UserMapper.java                  # 用户账号数据操作接口
+    │   │   └── service/                             # 业务服务层目录
+    │   │       ├── StudentService.java              # 学生业务接口
     │   │       └── impl/
-    │   │           └── StudentServiceImpl.java      # 学生服务实现
+    │   │           └── StudentServiceImpl.java      # 学生业务实现类
     │   └── resources/
-    │       ├── application.yml                      # 应用配置文件
+    │       ├── application.yml                      # SpringBoot配置文件
     │       ├── mapper/
-    │       │   └── StudentMapper.xml                # MyBatis映射文件
-    │       └── static/                              # 静态资源
-    │           ├── index.html                       # 主页面
+    │       │   ├── StudentMapper.xml                # 学生MyBatis映射文件
+    │       │   └── UserMapper.xml                   # 用户MyBatis映射文件
+    │       └── static/                              # 静态资源目录
+    │           ├── index.html                       # 系统主页
+    │           ├── login.html                       # 登录页面
     │           ├── css/
-    │           │   └── style.css                    # 样式文件
+    │           │   └── style.css                    # 页面样式文件
     │           └── js/
-    │               ├── api.js                       # API接口封装
-    │               └── main.js                      # 主逻辑文件
+    │               ├── api.js                       # 请求接口封装脚本
+    │               └── main.js                      # 页面主逻辑脚本
     └── test/
-        └── java/                                    # 测试目录
+        └── java/                                    # 单元测试代码目录
+
 ```
 
 ## 技术栈
@@ -58,7 +67,9 @@ springbootuser/
 
 ## 功能特性
 
-- ✅ 学生信息的增删改查（CRUD）
+- ✅ 管理员对所有学生信息的增删改查
+- ✅ 学生登录仅可改动自己的信息
+- ✅ 验证码登录
 - ✅ 条件搜索（姓名模糊查询、年级精确查询、专业模糊查询）
 - ✅ 批量删除
 - ✅ 数据统计
@@ -70,62 +81,15 @@ springbootuser/
 
 | 接口 | 方法 | 路径 | 说明 |
 |------|------|------|------|
-| 查询所有学生 | GET | /api/student/list | 获取所有学生列表 |
-| 根据ID查询 | GET | /api/student/{id} | 根据ID获取学生详情 |
-| 条件查询 | GET | /api/student/search | 根据条件查询学生 |
-| 新增学生 | POST | /api/student/add | 新增学生信息 |
-| 更新学生 | PUT | /api/student/update | 更新学生信息 |
-| 删除学生 | DELETE | /api/student/{id} | 根据ID删除学生 |
-| 批量删除 | DELETE | /api/student/batch | 批量删除学生 |
-| 统计总数 | GET | /api/student/count | 统计学生总数 |
-
-### 接口示例
-
-#### 1. 查询所有学生
-```javascript
-GET /api/student/list
-
-响应：
-{
-  "code": 200,
-  "message": "查询成功",
-  "data": [
-    {
-      "id": 1,
-      "name": "张三",
-      "age": 20,
-      "gender": "男",
-      "grade": "大二",
-      "major": "计算机科学与技术",
-      "phone": "13800138001",
-      "email": "zhangsan@example.com"
-    }
-  ]
-}
-```
-
-#### 2. 新增学生
-```javascript
-POST /api/student/add
-Content-Type: application/json
-
-请求体：
-{
-  "name": "李四",
-  "age": 21,
-  "gender": "女",
-  "grade": "大三",
-  "major": "软件工程",
-  "phone": "13800138002",
-  "email": "lisi@example.com"
-}
-
-响应：
-{
-  "code": 200,
-  "message": "新增成功",
-  "data": null
-}
-```
-
+| 查询所有学生 | GET | /api/student/list | 获取学生列表，管理员查看全部，普通学生仅查看自己 |
+| 根据ID查询学生 | GET | /api/student/{id} | 根据ID获取学生详情，学生只能查看自身信息 |
+| 条件查询学生 | GET | /api/student/search | 根据姓名、年级、专业条件查询学生 |
+| 新增学生 | POST | /api/student/add | 管理员新增学生信息 |
+| 更新学生 | PUT | /api/student/update | 管理员可修改全部，普通学生仅修改自己信息 |
+| 删除学生 | DELETE | /api/student/{id} | 管理员根据ID删除单条学生记录 |
+| 批量删除学生 | DELETE | /api/student/batch | 管理员批量删除多条学生记录 |
+| 统计学生数量 | GET | /api/student/count | 管理员返回总人数，学生固定返回1 |
+| 用户登录 | POST | /api/user/login | 用户账号密码登录，写入session |
+| 验证码获取 | GET | /api/captcha | 获取图片验证码 |
+| 退出登录 | GET | /api/user/logout | 清除session，退出登录 |
 
